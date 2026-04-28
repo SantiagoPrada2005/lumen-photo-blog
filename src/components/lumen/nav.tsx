@@ -1,22 +1,18 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { List, X, Camera } from "@phosphor-icons/react";
+import { List, Camera, MagnifyingGlass } from "@phosphor-icons/react";
 import { Button } from "@/components/ui/button";
-import {
-  Sheet,
-  SheetContent,
-  SheetTrigger,
-} from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 
 const NAV_ITEMS = [
-  { label: "Gallery", href: "#gallery" },
-  { label: "Featured", href: "#featured" },
-  { label: "Journal", href: "#journal" },
-  { label: "About", href: "#about" },
+  { label: "Gallery", href: "/" },
+  { label: "Journal", href: "/journal" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
 ];
 
-export function Nav() {
+export function Nav({ onOpenSearch }: { onOpenSearch?: () => void }) {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -41,14 +37,10 @@ export function Nav() {
         `}
       >
         <a
-          href="#"
+          href="/"
           className="flex items-center gap-2 font-heading text-lg font-semibold tracking-tight text-foreground no-underline"
         >
-          <Camera
-            data-icon="inline-start"
-            className="size-5 text-gold"
-            weight="light"
-          />
+          <Camera className="size-5 text-gold" weight="light" />
           LUMEN
         </a>
 
@@ -65,12 +57,19 @@ export function Nav() {
           ))}
         </ul>
 
-        <div className="hidden md:block">
+        <div className="hidden md:flex items-center gap-2">
+          <button
+            onClick={onOpenSearch}
+            aria-label="Search"
+            className="size-8 flex items-center justify-center rounded-full text-muted-foreground hover:text-foreground hover:bg-muted transition-colors duration-300"
+          >
+            <MagnifyingGlass className="size-4" weight="light" />
+          </button>
           <Button
             variant="default"
             size="sm"
             className="rounded-full px-5 bg-foreground text-background hover:bg-foreground/90"
-            render={<a href="#newsletter" />}
+            render={<a href="/#newsletter" />}
           >
             Subscribe
           </Button>
@@ -95,7 +94,7 @@ export function Nav() {
               <div className="mt-8">
                 <Button
                   className="rounded-full px-8 bg-foreground text-background hover:bg-foreground/90"
-                  render={<a href="#newsletter" />}
+                  render={<a href="/#newsletter" />}
                 >
                   Subscribe
                 </Button>
