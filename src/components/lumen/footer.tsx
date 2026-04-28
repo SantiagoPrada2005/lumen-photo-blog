@@ -1,6 +1,7 @@
 "use client";
 
 import { Camera, InstagramLogo, Envelope, ArrowUp } from "@phosphor-icons/react";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ScrollReveal } from "@/components/lumen/scroll-reveal";
 
@@ -37,9 +38,9 @@ export function Footer() {
 
         <div className="grid grid-cols-2 md:grid-cols-5 gap-8 mb-16">
           <div className="col-span-2">
-            <a href="/" className="inline-flex items-center gap-2 font-heading text-xl font-semibold tracking-tight text-foreground no-underline mb-4">
+            <Link href="/" className="inline-flex items-center gap-2 font-heading text-xl font-semibold tracking-tight text-foreground no-underline mb-4">
               <Camera className="size-5 text-gold" weight="light" /> LUMEN
-            </a>
+            </Link>
             <p className="text-sm text-muted-foreground max-w-[30ch] leading-relaxed font-sans">A sanctuary for extraordinary photography. Since 2018.</p>
             <div className="flex gap-3 mt-6">
               <a href="#" className="size-9 flex items-center justify-center rounded-full bg-secondary text-muted-foreground hover:text-foreground hover:bg-gold-muted/30 transition-all duration-300" aria-label="Instagram"><InstagramLogo className="size-4" weight="light" /></a>

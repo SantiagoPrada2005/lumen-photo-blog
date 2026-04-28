@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { List, Camera, MagnifyingGlass } from "@phosphor-icons/react";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 
@@ -36,13 +37,13 @@ export function Nav({ onOpenSearch }: { onOpenSearch?: () => void }) {
           }
         `}
       >
-        <a
+        <Link
           href="/"
           className="flex items-center gap-2 font-heading text-lg font-semibold tracking-tight text-foreground no-underline"
         >
           <Camera className="size-5 text-gold" weight="light" />
           LUMEN
-        </a>
+        </Link>
 
         <ul className="hidden md:flex items-center gap-1">
           {NAV_ITEMS.map((item) => (
@@ -69,7 +70,7 @@ export function Nav({ onOpenSearch }: { onOpenSearch?: () => void }) {
             variant="default"
             size="sm"
             className="rounded-full px-5 bg-foreground text-background hover:bg-foreground/90"
-            render={<a href="/#newsletter" />}
+            render={<Link href="/#newsletter" />}
           >
             Subscribe
           </Button>
@@ -94,7 +95,7 @@ export function Nav({ onOpenSearch }: { onOpenSearch?: () => void }) {
               <div className="mt-8">
                 <Button
                   className="rounded-full px-8 bg-foreground text-background hover:bg-foreground/90"
-                  render={<a href="/#newsletter" />}
+                  render={<Link href="/#newsletter" />}
                 >
                   Subscribe
                 </Button>
