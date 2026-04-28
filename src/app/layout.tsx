@@ -62,6 +62,19 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} ${playfairDisplay.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              name: "LUMEN",
+              url: "https://lumen.gallery",
+              description: "Fine Art Photography Gallery",
+              email: "hello@lumen.gallery",
+            }),
+          }}
+        />
         <Shell>{children}</Shell>
         {modal}
       </body>

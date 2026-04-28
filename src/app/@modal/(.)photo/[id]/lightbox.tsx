@@ -8,6 +8,7 @@ import type { Photo } from "@/lib/data/types";
 
 export function Lightbox({ photo }: { photo: Photo }) {
   const router = useRouter();
+  const dialogRef = useRef<HTMLDivElement>(null);
   const [imgLoaded, setImgLoaded] = useState(false);
 
   const close = useCallback(() => {
@@ -15,9 +16,36 @@ export function Lightbox({ photo }: { photo: Photo }) {
   }, [router]);
 
   useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    const focusableElements = dialog.querySelectorAll<HTMLElement>(
+      'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+    );
+    const firstFocusable = focusableElements[0];
+    const lastFocusable = focusableElements[focusableElements.length - 1];
+
+    function trapFocus(e: KeyboardEvent) {
+      if (e.key !== "Tab") return;
+      if (e.shiftKey) {
+        if (document.activeElement === firstFocusable) {
+          e.preventDefault();
+          lastFocusable?.focus();
+        }
+      } else {
+        if (document.activeElement === lastFocusable) {
+          e.preventDefault();
+          firstFocusable?.focus();
+        }
+      }
+    }
+
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") close();
+      trapFocus(e);
     };
+
+    firstFocusable?.focus();
     document.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
     return () => {
@@ -28,6 +56,10 @@ export function Lightbox({ photo }: { photo: Photo }) {
 
   return (
     <div
+      ref={dialogRef}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Photo lightbox"
       className="fixed inset-0 z-50 flex items-center justify-center bg-background/90 backdrop-blur-2xl"
       onClick={close}
     >

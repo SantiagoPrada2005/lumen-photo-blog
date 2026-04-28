@@ -12,8 +12,23 @@ interface Props {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const entry = await getJournalEntryBySlug(slug);
-  if (!entry) return { title: "Not Found — LUMEN" };
-  return { title: `${entry.title} — LUMEN Journal`, description: entry.excerpt };
+  if (!entry) return { title: "Not Found" };
+  return {
+    title: entry.title,
+    description: entry.excerpt,
+    openGraph: {
+      title: entry.title,
+      description: entry.excerpt,
+      type: "article",
+      images: [{ url: entry.coverImage, width: entry.coverWidth, height: entry.coverHeight, alt: entry.title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: entry.title,
+      description: entry.excerpt,
+      images: [entry.coverImage],
+    },
+  };
 }
 
 export default async function JournalArticlePage({ params }: Props) {
@@ -82,6 +97,20 @@ export default async function JournalArticlePage({ params }: Props) {
           </Link>
         </footer>
       </article>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Article",
+            headline: entry.title,
+            author: { "@type": "Person", name: entry.author },
+            datePublished: entry.date,
+            description: entry.excerpt,
+            image: entry.coverImage,
+          }),
+        }}
+      />
     </main>
   );
 }

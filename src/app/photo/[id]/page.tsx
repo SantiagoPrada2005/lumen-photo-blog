@@ -13,10 +13,22 @@ interface Props {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const photo = await getPhotoById(id);
-  if (!photo) return { title: "Photo Not Found — LUMEN" };
+  if (!photo) return { title: "Not Found" };
   return {
-    title: `${photo.title} by ${photo.artist} — LUMEN`,
+    title: photo.title,
     description: photo.description,
+    openGraph: {
+      title: `${photo.title} by ${photo.artist}`,
+      description: photo.description,
+      type: "article",
+      images: [{ url: photo.srcFull, width: photo.width, height: photo.height, alt: photo.title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${photo.title} by ${photo.artist}`,
+      description: photo.description,
+      images: [photo.srcFull],
+    },
   };
 }
 
@@ -145,6 +157,21 @@ export default async function PhotoPage({ params }: Props) {
           </section>
         )}
       </div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "ImageObject",
+            name: photo.title,
+            creator: { "@type": "Person", name: photo.artist },
+            dateCreated: photo.date,
+            description: photo.description,
+            contentUrl: photo.srcFull,
+            thumbnailUrl: photo.src,
+          }),
+        }}
+      />
     </main>
   );
 }

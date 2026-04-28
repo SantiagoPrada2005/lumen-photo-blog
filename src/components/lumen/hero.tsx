@@ -16,6 +16,9 @@ export function Hero() {
 
   useGSAP(() => {
     if (!imageRef.current) return;
+    const reducedMotion = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reducedMotion) return;
+
     const ctx = gsap.context(() => {
       gsap.fromTo(
         imageRef.current,
