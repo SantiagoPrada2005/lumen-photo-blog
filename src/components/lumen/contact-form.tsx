@@ -30,7 +30,22 @@ export function ContactForm() {
 
     setStatus("submitting");
     try {
-      await new Promise((r) => setTimeout(r, 1200));
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: data.get("name"),
+          email: data.get("email"),
+          message: data.get("message"),
+        }),
+      });
+      if (!res.ok) {
+        const body = await res.json();
+        if (body.error && typeof body.error === "object") {
+          setErrors(Object.fromEntries(Object.entries(body.error).map(([k, v]) => [k, (v as string[]).join(", ")])));
+        }
+        throw new Error("Failed to send message");
+      }
       setStatus("success");
     } catch {
       setStatus("error");
@@ -66,8 +81,9 @@ export function ContactForm() {
           }`}
           placeholder="Your full name"
           aria-invalid={!!errors.name}
+          aria-describedby={errors.name ? "name-error" : undefined}
         />
-        {errors.name && <p className="text-xs text-destructive font-sans">{errors.name}</p>}
+        {errors.name && <p id="name-error" className="text-xs text-destructive font-sans">{errors.name}</p>}
       </div>
 
       <div className="flex flex-col gap-2">
@@ -83,8 +99,9 @@ export function ContactForm() {
           }`}
           placeholder="you@example.com"
           aria-invalid={!!errors.email}
+          aria-describedby={errors.email ? "email-error" : undefined}
         />
-        {errors.email && <p className="text-xs text-destructive font-sans">{errors.email}</p>}
+        {errors.email && <p id="email-error" className="text-xs text-destructive font-sans">{errors.email}</p>}
       </div>
 
       <div className="flex flex-col gap-2">
@@ -100,8 +117,9 @@ export function ContactForm() {
           }`}
           placeholder="Tell us about your project, inquiry, or collaboration idea..."
           aria-invalid={!!errors.message}
+          aria-describedby={errors.message ? "message-error" : undefined}
         />
-        {errors.message && <p className="text-xs text-destructive font-sans">{errors.message}</p>}
+        {errors.message && <p id="message-error" className="text-xs text-destructive font-sans">{errors.message}</p>}
       </div>
 
       <Button

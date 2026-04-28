@@ -6,35 +6,36 @@ import Link from "next/link";
 import { ArrowRight, Heart, Eye } from "@phosphor-icons/react";
 import { ScrollReveal } from "@/components/lumen/scroll-reveal";
 import { GallerySkeleton } from "@/components/lumen/skeleton";
+import { getAllPhotos } from "@/lib/data/photos";
 import type { Photo } from "@/lib/data/types";
 
-const GALLERY_PHOTOS: (Photo & { span: string })[] = [
-  { id: "celestial-drift", span: "md:col-span-4 md:row-span-2", title: "Celestial Drift", artist: "Marcus Chen", artistSlug: "marcus-chen", category: "astrophotography", src: "https://picsum.photos/seed/lumen-galaxy-night/800/1000", srcFull: "https://picsum.photos/seed/lumen-galaxy-night/1600/2000", width: 800, height: 1000, exif: { camera: "", lens: "", aperture: "", shutter: "", iso: "", focal: "" }, date: "2025-11-14", description: "", related: [], views: 2847, likes: 413 },
-  { id: "tidal-memory", span: "md:col-span-3 md:row-span-1", title: "Tidal Memory", artist: "Sophia Laurent", artistSlug: "sophia-laurent", category: "landscape", src: "https://picsum.photos/seed/lumen-ocean-wave/800/600", srcFull: "https://picsum.photos/seed/lumen-ocean-wave/1600/1200", width: 800, height: 600, exif: { camera: "", lens: "", aperture: "", shutter: "", iso: "", focal: "" }, date: "2025-10-02", description: "", related: [], views: 1932, likes: 298 },
-  { id: "ethereal-veil", span: "md:col-span-5 md:row-span-1", title: "Ethereal Veil", artist: "Yuki Tanaka", artistSlug: "yuki-tanaka", category: "landscape", src: "https://picsum.photos/seed/lumen-forest-mist/800/600", srcFull: "https://picsum.photos/seed/lumen-forest-mist/1600/1200", width: 800, height: 600, exif: { camera: "", lens: "", aperture: "", shutter: "", iso: "", focal: "" }, date: "2025-09-18", description: "", related: [], views: 3215, likes: 567 },
-  { id: "golden-expanse", span: "md:col-span-5 md:row-span-1", title: "Golden Expanse", artist: "Amara Osei", artistSlug: "amara-osei", category: "landscape", src: "https://picsum.photos/seed/lumen-desert-dune/800/500", srcFull: "https://picsum.photos/seed/lumen-desert-dune/1600/1000", width: 800, height: 500, exif: { camera: "", lens: "", aperture: "", shutter: "", iso: "", focal: "" }, date: "2025-08-22", description: "", related: [], views: 1890, likes: 341 },
-  { id: "concrete-rain", span: "md:col-span-3 md:row-span-1", title: "Concrete Rain", artist: "Theo Richter", artistSlug: "theo-richter", category: "urban", src: "https://picsum.photos/seed/lumen-urban-rain/800/600", srcFull: "https://picsum.photos/seed/lumen-urban-rain/1600/1200", width: 800, height: 600, exif: { camera: "", lens: "", aperture: "", shutter: "", iso: "", focal: "" }, date: "2025-07-11", description: "", related: [], views: 2456, likes: 432 },
-  { id: "luminous-solitude", span: "md:col-span-3 md:row-span-2", title: "Luminous Solitude", artist: "Priya Kapoor", artistSlug: "priya-kapoor", category: "portrait", src: "https://picsum.photos/seed/lumen-portrait-light/800/1000", srcFull: "https://picsum.photos/seed/lumen-portrait-light/1600/2000", width: 800, height: 1000, exif: { camera: "", lens: "", aperture: "", shutter: "", iso: "", focal: "" }, date: "2025-06-04", description: "", related: [], views: 4102, likes: 723 },
-  { id: "summit-reverie", span: "md:col-span-5 md:row-span-1", title: "Summit Reverie", artist: "Elena Vasquez", artistSlug: "elena-vasquez", category: "landscape", src: "https://picsum.photos/seed/lumen-mountain-peak/800/600", srcFull: "https://picsum.photos/seed/lumen-mountain-peak/1600/1200", width: 800, height: 600, exif: { camera: "", lens: "", aperture: "", shutter: "", iso: "", focal: "" }, date: "2025-05-17", description: "", related: [], views: 3671, likes: 598 },
+const BENTO_SPANS = [
+  "md:col-span-4 md:row-span-2",
+  "md:col-span-3 md:row-span-1",
+  "md:col-span-5 md:row-span-1",
+  "md:col-span-5 md:row-span-1",
+  "md:col-span-3 md:row-span-1",
+  "md:col-span-3 md:row-span-2",
+  "md:col-span-5 md:row-span-1",
 ];
 
+type GalleryPhoto = Photo & { span: string };
+
 export function Gallery() {
-  const [photos, setPhotos] = useState<typeof GALLERY_PHOTOS>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [photos, setPhotos] = useState<GalleryPhoto[]>([]);
+  const [status, setStatus] = useState<"loading" | "empty" | "error" | "success">("loading");
 
   useEffect(() => {
-    const load = async () => {
-      try {
-        await new Promise((r) => setTimeout(r, 800));
-        setPhotos(GALLERY_PHOTOS);
-      } catch {
-        setError("Failed to load gallery");
-      } finally {
-        setLoading(false);
-      }
-    };
-    load();
+    getAllPhotos()
+      .then((data) => {
+        const withSpans = data.slice(0, BENTO_SPANS.length).map((p, i) => ({
+          ...p,
+          span: BENTO_SPANS[i],
+        }));
+        setPhotos(withSpans);
+        setStatus(data.length === 0 ? "empty" : "success");
+      })
+      .catch(() => setStatus("error"));
   }, []);
 
   return (
@@ -54,11 +55,11 @@ export function Gallery() {
           </div>
         </ScrollReveal>
 
-        {loading && <GallerySkeleton />}
+        {status === "loading" && <GallerySkeleton />}
 
-        {error && (
+        {status === "error" && (
           <div className="text-center py-20">
-            <p className="text-muted-foreground mb-4">{error}</p>
+            <p className="text-muted-foreground mb-4">Failed to load gallery</p>
             <button
               onClick={() => window.location.reload()}
               className="text-sm text-gold hover:underline font-sans"
@@ -68,7 +69,7 @@ export function Gallery() {
           </div>
         )}
 
-        {!loading && !error && photos.length === 0 && (
+        {status === "empty" && (
           <div className="text-center py-32">
             <div className="w-32 h-32 mx-auto mb-8 rounded-full bg-gold-muted/20 flex items-center justify-center">
               <span className="font-heading text-4xl text-gold/40">&mdash;</span>
@@ -78,7 +79,7 @@ export function Gallery() {
           </div>
         )}
 
-        {!loading && !error && photos.length > 0 && (
+        {status === "success" && photos.length > 0 && (
           <div className="grid grid-cols-1 md:grid-cols-12 auto-rows-[minmax(240px,auto)] gap-4 md:gap-6 grid-flow-dense">
             {photos.map((photo) => (
               <ScrollReveal key={photo.id} className={photo.span} delay={0}>
@@ -117,7 +118,7 @@ export function Gallery() {
           </div>
         )}
 
-        {!loading && !error && photos.length > 0 && (
+        {status === "success" && photos.length > 0 && (
           <div className="mt-16 flex justify-start">
             <Link
               href="/categories/all"

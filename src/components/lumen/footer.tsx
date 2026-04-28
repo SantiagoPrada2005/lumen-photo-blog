@@ -1,11 +1,31 @@
 "use client";
 
+import { useState } from "react";
 import { Camera, InstagramLogo, Envelope, ArrowUp } from "@phosphor-icons/react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ScrollReveal } from "@/components/lumen/scroll-reveal";
 
 export function Footer() {
+  const [email, setEmail] = useState("");
+  const [newsletterStatus, setNewsletterStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+
+  async function handleNewsletterSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setNewsletterStatus("submitting");
+    try {
+      const res = await fetch("/api/newsletter", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email }),
+      });
+      if (!res.ok) throw new Error("Failed");
+      setNewsletterStatus("success");
+      setEmail("");
+    } catch {
+      setNewsletterStatus("error");
+    }
+  }
   return (
     <footer className="relative px-6 lg:px-16 pt-48 pb-16">
       <div aria-hidden="true" className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[400px] rounded-full bg-gold-muted/10 blur-[150px] pointer-events-none" />
@@ -20,17 +40,26 @@ export function Footer() {
             </p>
           </ScrollReveal>
           <ScrollReveal className="lg:col-span-5 flex flex-col gap-4">
-            <form className="flex flex-col sm:flex-row gap-3" onSubmit={(e) => e.preventDefault()}>
-              <input type="email" placeholder="Your email address" aria-label="Email address for newsletter"
-                className="flex-1 px-5 py-3.5 rounded-full bg-background border border-border text-foreground placeholder:text-muted-foreground/50 text-sm font-sans focus:outline-none focus:ring-2 focus:ring-gold/30 transition-all duration-300" />
-              <Button type="submit" className="rounded-full px-8 py-6 bg-foreground text-background hover:bg-foreground/90 group active:scale-[0.98] transition-all duration-700 ease-[cubic-bezier(0.32,0.72,0,1)]">
-                Subscribe
+            <form className="flex flex-col sm:flex-row gap-3" onSubmit={handleNewsletterSubmit}>
+              <input
+                type="email"
+                placeholder="Your email address"
+                aria-label="Email address for newsletter"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+                className="flex-1 px-5 py-3.5 rounded-full bg-background border border-border text-foreground placeholder:text-muted-foreground/50 text-sm font-sans focus:outline-none focus:ring-2 focus:ring-gold/30 transition-all duration-300"
+              />
+              <Button type="submit" disabled={newsletterStatus === "submitting"} className="rounded-full px-8 py-6 bg-foreground text-background hover:bg-foreground/90 group active:scale-[0.98] transition-all duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] disabled:opacity-50">
+                {newsletterStatus === "submitting" ? "Sending..." : "Subscribe"}
                 <span className="ml-2 inline-flex items-center justify-center w-7 h-7 rounded-full bg-background/10 group-hover:translate-x-1 group-hover:-translate-y-[1px] transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]">
                   <Envelope className="size-3.5" weight="light" />
                 </span>
               </Button>
             </form>
-            <p className="text-xs text-muted-foreground font-sans">No spam, ever. Unsubscribe anytime.</p>
+            {newsletterStatus === "success" && <p className="text-xs text-gold font-sans">Subscribed! Welcome to LUMEN.</p>}
+            {newsletterStatus === "error" && <p className="text-xs text-destructive font-sans">Something went wrong. Please try again.</p>}
+            {newsletterStatus !== "success" && <p className="text-xs text-muted-foreground font-sans">No spam, ever. Unsubscribe anytime.</p>}
           </ScrollReveal>
         </div>
 

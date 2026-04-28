@@ -196,7 +196,8 @@ export async function getPhotosByCategory(category: string): Promise<Photo[]> {
 }
 
 export async function getRelatedPhotos(ids: string[]): Promise<Photo[]> {
-  return PHOTOS.filter((p) => ids.includes(p.id));
+  const photoMap = new Map(PHOTOS.map((p) => [p.id, p]));
+  return ids.map((id) => photoMap.get(id)).filter((p): p is Photo => p !== undefined);
 }
 
 export async function searchPhotos(query: string): Promise<Photo[]> {
