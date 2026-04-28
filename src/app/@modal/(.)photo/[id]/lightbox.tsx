@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useCallback, useState } from "react";
+import { useEffect, useCallback, useState, useRef } from "react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { X, Camera, Heart, Eye, Calendar } from "@phosphor-icons/react";
 import type { Photo } from "@/lib/data/types";
@@ -49,9 +50,12 @@ export function Lightbox({ photo }: { photo: Photo }) {
               {!imgLoaded && (
                 <div className="w-full aspect-[4/5] animate-shimmer rounded-[calc(2rem-0.375rem)] bg-muted/30" />
               )}
-              <img
+              <Image
                 src={photo.srcFull}
                 alt={photo.title}
+                width={photo.width}
+                height={photo.height}
+                priority
                 className={`w-full max-h-[75vh] object-contain ${imgLoaded ? "block" : "hidden"}`}
                 onLoad={() => setImgLoaded(true)}
               />

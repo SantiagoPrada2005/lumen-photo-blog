@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import Image from "next/image";
 import Link from "next/link";
 import { getJournalEntryBySlug } from "@/lib/data/journal";
 import { ArrowLeft, Calendar } from "@phosphor-icons/react/ssr";
@@ -50,9 +51,12 @@ export default async function JournalArticlePage({ params }: Props) {
 
         <div className="p-1.5 rounded-[2rem] bg-secondary/30 ring-1 ring-border mb-16">
           <div className="overflow-hidden rounded-[calc(2rem-0.375rem)] aspect-[16/7] shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)]">
-            <img
+            <Image
               src={entry.coverImage}
               alt={entry.title}
+              width={entry.coverWidth}
+              height={entry.coverHeight}
+              priority
               className="w-full h-full object-cover"
             />
           </div>

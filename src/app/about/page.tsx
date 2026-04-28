@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { ScrollReveal } from "@/components/lumen/scroll-reveal";
 import type { Photographer } from "@/lib/data/types";
 
@@ -55,9 +56,11 @@ export default function AboutPage() {
                 <div className={`md:col-span-5 ${i % 2 === 1 ? "md:[direction:ltr]" : ""}`}>
                   <div className="p-1.5 rounded-[2rem] bg-secondary/50 ring-1 ring-border">
                     <div className="overflow-hidden rounded-[calc(2rem-0.375rem)] aspect-[4/5] shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)]">
-                      <img
+                      <Image
                         src={p.image}
                         alt={p.name}
+                        width={400}
+                        height={500}
                         className="w-full h-full object-cover"
                       />
                     </div>

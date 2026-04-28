@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAllCategories } from "@/lib/data/categories";
@@ -88,10 +89,13 @@ export default async function CategoryPage({ params }: Props) {
               >
                 <div className="p-1.5 rounded-[1.5rem] bg-secondary/30 ring-1 ring-border/50 group-hover:ring-gold-muted/50 transition-all duration-700 ease-[cubic-bezier(0.32,0.72,0,1)]">
                   <div className="relative overflow-hidden rounded-[calc(1.5rem-0.375rem)] shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)]">
-                    <img
+                    <Image
                       src={photo.src}
                       alt={photo.title}
+                      width={photo.width}
+                      height={photo.height}
                       className="w-full aspect-[4/5] object-cover transition-all duration-1000 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-105"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]">
                       <div className="absolute bottom-0 left-0 right-0 p-5 flex items-end justify-between">

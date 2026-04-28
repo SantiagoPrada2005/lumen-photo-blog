@@ -24,6 +24,8 @@ export interface JournalEntry {
   excerpt: string;
   content: string;
   coverImage: string;
+  coverWidth: number;
+  coverHeight: number;
   category: string;
 }
 

@@ -14,6 +14,8 @@ const JOURNAL: JournalEntry[] = [
 <p>This is what I've come to believe after two decades behind a lens: the ethics of landscape photography are not found in technical decisions about exposure blending or sky replacement. They are found in the photographer's relationship to truth. Do you seek to document what was there, or to communicate what it felt like to be there?</p>
 <p>These are not the same thing.</p>`,
     coverImage: "https://picsum.photos/seed/journal-light-never-was/1200/800",
+    coverWidth: 1200,
+    coverHeight: 800,
     category: "philosophy",
   },
   {
@@ -29,6 +31,8 @@ const JOURNAL: JournalEntry[] = [
 <p>For the past five years, I have shot almost exclusively with a Leica M6 and a single 35mm lens. No autofocus. No zoom. No screen. The technical limitations have made me a more courageous photographer because they have removed the option of perfectionism.</p>
 <p>The best camera is the one that gets out of your way.</p>`,
     coverImage: "https://picsum.photos/seed/journal-camera-tool/1200/800",
+    coverWidth: 1200,
+    coverHeight: 800,
     category: "technique",
   },
   {
@@ -43,6 +47,8 @@ const JOURNAL: JournalEntry[] = [
 <p>Lakshmi's portrait hangs in a gallery in Paris now. She has never been to Paris. She has never seen the print. Before I left, I gave her a small 4x6 copy, which she tucked into the frame of her mirror. "Now I will always know what I look like," she said.</p>
 <p>I think about this every time I raise my camera to a face.</p>`,
     coverImage: "https://picsum.photos/seed/journal-portraitist-burden/1200/800",
+    coverWidth: 1200,
+    coverHeight: 800,
     category: "philosophy",
   },
   {
@@ -56,6 +62,8 @@ const JOURNAL: JournalEntry[] = [
 <p>On the third day, I understood: the building is not the structure. The building is the light inside the structure. Everything else is just a container.</p>
 <p>I made exactly four photographs that day. All of them are in the permanent collection of the V&A now. Not because they are technically perfect — they aren't — but because they capture what Zumthor intended: architecture as an experience of light, not an experience of form.</p>`,
     coverImage: "https://picsum.photos/seed/journal-shooting-impossible/1200/800",
+    coverWidth: 1200,
+    coverHeight: 800,
     category: "technique",
   },
   {
@@ -70,6 +78,8 @@ const JOURNAL: JournalEntry[] = [
 <p>This is what people don't understand about ocean photography: the ocean does not perform. It does not wait. It does not give second chances. Every frame is a negotiation between preparation and chaos, and chaos usually wins.</p>
 <p>Over the course of the year, I shot 47,000 frames. 12 of them are in my portfolio. The hit rate in this genre is brutally low, but when you connect — when the wave, the light, and the composition align — there is nothing else like it in photography.</p>`,
     coverImage: "https://picsum.photos/seed/journal-oceans-time/1200/800",
+    coverWidth: 1200,
+    coverHeight: 800,
     category: "narrative",
   },
   {
@@ -84,6 +94,8 @@ const JOURNAL: JournalEntry[] = [
 <p>The color palette of the mountains is literally changing. The deep blue-white of dense glacial ice — the most beautiful color in nature, I believe — is being replaced by the grey-black of exposed moraine. It's as if someone is slowly desaturating the landscape.</p>
 <p>I don't know if these photographs will matter. But I know I have to make them.</p>`,
     coverImage: "https://picsum.photos/seed/journal-himalaya/1200/800",
+    coverWidth: 1200,
+    coverHeight: 800,
     category: "narrative",
   },
 ];

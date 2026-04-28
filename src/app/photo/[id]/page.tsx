@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import Image from "next/image";
 import Link from "next/link";
 import { getPhotoById, getRelatedPhotos } from "@/lib/data/photos";
 import { getPhotographerBySlug } from "@/lib/data/photographers";
@@ -43,9 +44,12 @@ export default async function PhotoPage({ params }: Props) {
           <div className="lg:col-span-8">
             <div className="p-1.5 rounded-[2rem] bg-secondary/30 ring-1 ring-border">
               <div className="overflow-hidden rounded-[calc(2rem-0.375rem)] shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)]">
-                <img
+                <Image
                   src={photo.srcFull}
                   alt={photo.title}
+                  width={photo.width}
+                  height={photo.height}
+                  priority
                   className="w-full h-auto"
                 />
               </div>
@@ -119,10 +123,13 @@ export default async function PhotoPage({ params }: Props) {
                 >
                   <div className="p-1.5 rounded-[1.5rem] bg-secondary/30 ring-1 ring-border/50 group-hover:ring-gold-muted/50 transition-all duration-700 ease-[cubic-bezier(0.32,0.72,0,1)]">
                     <div className="overflow-hidden rounded-[calc(1.5rem-0.375rem)] aspect-[4/3] shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)]">
-                      <img
+                      <Image
                         src={related.src}
                         alt={related.title}
+                        width={related.width}
+                        height={related.height}
                         className="w-full h-full object-cover transition-all duration-1000 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-105"
+                        sizes="(max-width: 768px) 100vw, 33vw"
                       />
                     </div>
                   </div>

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { getAllJournalEntries } from "@/lib/data/journal";
 import { Calendar } from "@phosphor-icons/react/ssr";
@@ -48,10 +49,13 @@ export default async function JournalPage() {
                 <article>
                   <div className="p-1.5 rounded-[1.5rem] bg-secondary/30 ring-1 ring-border/50 group-hover:ring-gold-muted/50 transition-all duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] mb-5">
                     <div className="overflow-hidden rounded-[calc(1.5rem-0.375rem)] aspect-[3/2] shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)]">
-                      <img
+                      <Image
                         src={entry.coverImage}
                         alt={entry.title}
+                        width={entry.coverWidth}
+                        height={entry.coverHeight}
                         className="w-full h-full object-cover transition-all duration-1000 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-105"
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                       />
                     </div>
                   </div>

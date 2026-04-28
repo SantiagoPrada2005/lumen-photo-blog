@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { ScrollReveal } from "@/components/lumen/scroll-reveal";
 import { Sparkle, Medal, Globe } from "@phosphor-icons/react";
 import type { Photographer } from "@/lib/data/types";
@@ -51,7 +52,7 @@ export function Featured() {
                 <div className={`md:col-span-5 ${i % 2 === 1 ? "md:[direction:ltr]" : ""}`}>
                   <div className="p-1.5 rounded-[2rem] bg-secondary/50 ring-1 ring-border">
                     <div className="overflow-hidden rounded-[calc(2rem-0.375rem)] aspect-[4/5] shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)]">
-                      <img src={p.image} alt={p.name} className="w-full h-full object-cover transition-all duration-1000 ease-[cubic-bezier(0.32,0.72,0,1)] hover:scale-105" />
+                      <Image src={p.image} alt={p.name} width={400} height={500} className="w-full h-full object-cover transition-all duration-1000 ease-[cubic-bezier(0.32,0.72,0,1)] hover:scale-105" />
                     </div>
                   </div>
                 </div>
