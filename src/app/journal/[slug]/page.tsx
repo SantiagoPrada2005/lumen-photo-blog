@@ -1,0 +1,83 @@
+import { notFound } from "next/navigation";
+import Link from "next/link";
+import { getJournalEntryBySlug } from "@/lib/data/journal";
+import { ArrowLeft, Calendar } from "@phosphor-icons/react/ssr";
+import type { Metadata } from "next";
+
+interface Props {
+  params: Promise<{ slug: string }>;
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const entry = await getJournalEntryBySlug(slug);
+  if (!entry) return { title: "Not Found — LUMEN" };
+  return { title: `${entry.title} — LUMEN Journal`, description: entry.excerpt };
+}
+
+export default async function JournalArticlePage({ params }: Props) {
+  const { slug } = await params;
+  const entry = await getJournalEntryBySlug(slug);
+  if (!entry) notFound();
+
+  return (
+    <main className="overflow-x-hidden w-full max-w-full">
+      <article className="max-w-[800px] mx-auto px-6 lg:px-16 pt-32 pb-32">
+        <Link
+          href="/journal"
+          className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors duration-300 mb-12 font-sans"
+        >
+          <ArrowLeft className="size-4" weight="light" />
+          Back to Journal
+        </Link>
+
+        <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-muted/30 text-gold text-xs font-medium tracking-[0.2em] uppercase font-sans mb-6">
+          {entry.category}
+        </span>
+
+        <h1 className="font-heading text-4xl md:text-6xl tracking-tight text-balance mb-6">
+          {entry.title}
+        </h1>
+
+        <div className="flex items-center gap-4 mb-12 text-sm text-muted-foreground font-sans">
+          <span>{entry.author}</span>
+          <span>&middot;</span>
+          <span className="inline-flex items-center gap-1.5">
+            <Calendar className="size-3.5" weight="light" />
+            {entry.date}
+          </span>
+        </div>
+
+        <div className="p-1.5 rounded-[2rem] bg-secondary/30 ring-1 ring-border mb-16">
+          <div className="overflow-hidden rounded-[calc(2rem-0.375rem)] aspect-[16/7] shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)]">
+            <img
+              src={entry.coverImage}
+              alt={entry.title}
+              className="w-full h-full object-cover"
+            />
+          </div>
+        </div>
+
+        <div
+          className="prose prose-lg prose-stone max-w-none font-sans
+            prose-headings:font-heading prose-headings:tracking-tight
+            prose-h2:text-2xl prose-h2:mt-12 prose-h2:mb-4
+            prose-p:leading-relaxed prose-p:text-foreground/80 prose-p:mb-6
+            prose-strong:text-foreground
+            [&_p:first-of-type]:text-lg [&_p:first-of-type]:text-foreground/90"
+          dangerouslySetInnerHTML={{ __html: entry.content }}
+        />
+
+        <footer className="mt-24 pt-12 border-t border-border">
+          <Link
+            href="/journal"
+            className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-gold transition-colors duration-300 font-sans"
+          >
+            <ArrowLeft className="size-4" weight="light" />
+            More from the Journal
+          </Link>
+        </footer>
+      </article>
+    </main>
+  );
+}
