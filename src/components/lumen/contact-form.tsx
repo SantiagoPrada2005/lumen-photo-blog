@@ -54,7 +54,7 @@ export function ContactForm() {
 
   if (status === "success") {
     return (
-      <div className="flex flex-col items-center text-center py-16">
+      <div role="status" aria-live="polite" className="flex flex-col items-center text-center py-16">
         <div className="size-16 flex items-center justify-center rounded-full bg-gold-muted/30 text-gold mb-6">
           <Check className="size-8" weight="light" />
         </div>
@@ -143,7 +143,7 @@ export function ContactForm() {
       </Button>
 
       {status === "error" && (
-        <div className="px-4 py-3 rounded-xl bg-destructive/5 border border-destructive/20 text-sm text-destructive font-sans">
+        <div role="alert" className="px-4 py-3 rounded-xl bg-destructive/5 border border-destructive/20 text-sm text-destructive font-sans">
           Something went wrong. Please try again or email us directly at hello@lumen.gallery.
         </div>
       )}

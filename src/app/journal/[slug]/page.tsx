@@ -1,12 +1,19 @@
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { getJournalEntryBySlug } from "@/lib/data/journal";
+import { getJournalEntryBySlug, getAllJournalEntries } from "@/lib/data/journal";
 import { ArrowLeft, Calendar } from "@phosphor-icons/react/ssr";
+import { Breadcrumbs } from "@/components/lumen/breadcrumbs";
+import { SanitizedContent } from "@/components/lumen/sanitized-content";
 import type { Metadata } from "next";
 
 interface Props {
   params: Promise<{ slug: string }>;
+}
+
+export async function generateStaticParams() {
+  const entries = await getAllJournalEntries();
+  return entries.map((e) => ({ slug: e.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -37,8 +44,13 @@ export default async function JournalArticlePage({ params }: Props) {
   if (!entry) notFound();
 
   return (
-    <main className="overflow-x-hidden w-full max-w-full">
+    <main id="main-content" className="overflow-x-hidden w-full max-w-full">
       <article className="max-w-[800px] mx-auto px-6 lg:px-16 pt-32 pb-32">
+        <Breadcrumbs items={[
+          { label: "Journal", href: "/journal" },
+          { label: entry.category, href: `/journal` },
+          { label: entry.title, href: `/journal/${entry.slug}` },
+        ]} />
         <Link
           href="/journal"
           className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors duration-300 mb-12 font-sans"
@@ -77,15 +89,7 @@ export default async function JournalArticlePage({ params }: Props) {
           </div>
         </div>
 
-        <div
-          className="prose prose-lg prose-stone max-w-none font-sans
-            prose-headings:font-heading prose-headings:tracking-tight
-            prose-h2:text-2xl prose-h2:mt-12 prose-h2:mb-4
-            prose-p:leading-relaxed prose-p:text-foreground/80 prose-p:mb-6
-            prose-strong:text-foreground
-            [&_p:first-of-type]:text-lg [&_p:first-of-type]:text-foreground/90"
-          dangerouslySetInnerHTML={{ __html: entry.content }}
-        />
+        <SanitizedContent html={entry.content} />
 
         <footer className="mt-24 pt-12 border-t border-border">
           <Link

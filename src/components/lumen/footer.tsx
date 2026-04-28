@@ -108,8 +108,13 @@ export function Footer() {
           <div>
             <p className="text-xs font-medium tracking-[0.15em] uppercase text-muted-foreground mb-4 font-sans">Legal</p>
             <ul className="flex flex-col gap-3">
-              {["Privacy", "Terms", "Licensing", "Accessibility"].map((item) => (
-                <li key={item}><a href="#" className="text-sm text-muted-foreground hover:text-foreground transition-colors duration-300 font-sans">{item}</a></li>
+              {[
+                { label: "Privacy", href: "/privacy" },
+                { label: "Terms", href: "/terms" },
+                { label: "Licensing", href: "/licensing" },
+                { label: "Accessibility", href: "#" },
+              ].map((item) => (
+                <li key={item.label}><Link href={item.href} className="text-sm text-muted-foreground hover:text-foreground transition-colors duration-300 font-sans">{item.label}</Link></li>
               ))}
             </ul>
           </div>

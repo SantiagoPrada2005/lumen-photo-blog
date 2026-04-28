@@ -124,23 +124,33 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
           )}
 
           {!loading && results.length > 0 && (
-            <div className="py-2">
-              {results.map((r, i) => (
+            <>
+              <div className="py-2">
+                {results.map((r, i) => (
+                  <button
+                    key={i}
+                    onClick={() => { router.push(r.href); onClose(); }}
+                    className="w-full flex items-center gap-4 px-5 py-3 hover:bg-muted/50 transition-colors duration-150 text-left"
+                  >
+                    <span className="size-8 flex items-center justify-center rounded-lg bg-muted text-muted-foreground flex-shrink-0">
+                      {r.type === "photo" ? <Image className="size-4" weight="light" alt="" /> : <Article className="size-4" weight="light" />}
+                    </span>
+                    <div>
+                      <p className="text-sm font-medium text-foreground font-sans">{r.title}</p>
+                      <p className="text-xs text-muted-foreground font-sans">{r.subtitle} &middot; {r.type}</p>
+                    </div>
+                  </button>
+                ))}
+              </div>
+              <div className="border-t border-border px-5 py-3">
                 <button
-                  key={i}
-                  onClick={() => { router.push(r.href); onClose(); }}
-                  className="w-full flex items-center gap-4 px-5 py-3 hover:bg-muted/50 transition-colors duration-150 text-left"
+                  onClick={() => { router.push(`/search?q=${encodeURIComponent(query)}`); onClose(); }}
+                  className="text-xs text-gold hover:text-gold/80 font-sans transition-colors duration-200"
                 >
-                  <span className="size-8 flex items-center justify-center rounded-lg bg-muted text-muted-foreground flex-shrink-0">
-                    {r.type === "photo" ? <Image className="size-4" weight="light" /> : <Article className="size-4" weight="light" />}
-                  </span>
-                  <div>
-                    <p className="text-sm font-medium text-foreground font-sans">{r.title}</p>
-                    <p className="text-xs text-muted-foreground font-sans">{r.subtitle} &middot; {r.type}</p>
-                  </div>
+                  View all results &rarr;
                 </button>
-              ))}
-            </div>
+              </div>
+            </>
           )}
         </div>
       </div>

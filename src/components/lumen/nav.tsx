@@ -1,10 +1,10 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { List, Camera, MagnifyingGlass } from "@phosphor-icons/react";
+import { List, Camera, MagnifyingGlass, X } from "@phosphor-icons/react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { Sheet, SheetClose, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 
 const NAV_ITEMS = [
   { label: "Gallery", href: "/" },
@@ -81,6 +81,9 @@ export function Nav({ onOpenSearch }: { onOpenSearch?: () => void }) {
             <List className="size-5" weight="light" />
           </SheetTrigger>
           <SheetContent side="right" className="w-full max-w-sm pt-16">
+            <SheetClose className="absolute top-6 right-6 size-10 flex items-center justify-center rounded-full hover:bg-muted transition-colors duration-300">
+              <X className="size-5" weight="light" />
+            </SheetClose>
             <nav className="flex flex-col gap-8">
               {NAV_ITEMS.map((item, i) => (
                 <a
@@ -93,12 +96,9 @@ export function Nav({ onOpenSearch }: { onOpenSearch?: () => void }) {
                 </a>
               ))}
               <div className="mt-8">
-                <Button
-                  className="rounded-full px-8 bg-foreground text-background hover:bg-foreground/90"
-                  render={<Link href="/#newsletter" />}
-                >
+                <Link href="/#newsletter" className="inline-flex items-center justify-center rounded-full px-8 py-6 bg-foreground text-background hover:bg-foreground/90 text-sm font-medium transition-all duration-300">
                   Subscribe
-                </Button>
+                </Link>
               </div>
             </nav>
           </SheetContent>

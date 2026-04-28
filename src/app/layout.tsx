@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { playfairDisplay } from "@/lib/fonts";
 import { Shell } from "@/components/lumen/shell";
+import { SkipToContent } from "@/components/lumen/skip-to-content";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -61,7 +62,11 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} ${playfairDisplay.variable} h-full antialiased`}
     >
+      <head>
+        <link rel="preconnect" href="https://picsum.photos" crossOrigin="anonymous" />
+      </head>
       <body className="min-h-full flex flex-col">
+        <SkipToContent />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

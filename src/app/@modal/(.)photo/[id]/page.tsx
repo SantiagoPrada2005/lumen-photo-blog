@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { getPhotoById } from "@/lib/data/photos";
+import { getPhotoById, getAllPhotos } from "@/lib/data/photos";
 import { Lightbox } from "./lightbox";
 
 export default async function PhotoModal({
@@ -11,5 +11,8 @@ export default async function PhotoModal({
   const photo = await getPhotoById(id);
   if (!photo) notFound();
 
-  return <Lightbox photo={photo} />;
+  const allPhotos = await getAllPhotos();
+  const photoIds = allPhotos.map((p) => p.id);
+
+  return <Lightbox photo={photo} allPhotoIds={photoIds} />;
 }

@@ -1,13 +1,21 @@
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { getPhotoById, getRelatedPhotos } from "@/lib/data/photos";
+import { getPhotoById, getRelatedPhotos, getAllPhotos } from "@/lib/data/photos";
 import { getPhotographerBySlug } from "@/lib/data/photographers";
 import { ArrowLeft, Camera, Heart, Eye, Calendar } from "@phosphor-icons/react/ssr";
+import { Breadcrumbs } from "@/components/lumen/breadcrumbs";
+import { ShareButtons } from "@/components/lumen/share-buttons";
+import { normalizeExif } from "@/lib/exif";
 import type { Metadata } from "next";
 
 interface Props {
   params: Promise<{ id: string }>;
+}
+
+export async function generateStaticParams() {
+  const photos = await getAllPhotos();
+  return photos.map((p) => ({ id: p.id }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -41,8 +49,13 @@ export default async function PhotoPage({ params }: Props) {
   const photographer = await getPhotographerBySlug(photo.artistSlug);
 
   return (
-    <main className="overflow-x-hidden w-full max-w-full">
+    <main id="main-content" className="overflow-x-hidden w-full max-w-full">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-16 pt-32 pb-24">
+        <Breadcrumbs items={[
+          { label: "Gallery", href: "/" },
+          { label: photo.category, href: `/categories/${photo.category.toLowerCase()}` },
+          { label: photo.title, href: `/photo/${photo.id}` },
+        ]} />
         <Link
           href="/"
           className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors duration-300 mb-12 font-sans"
@@ -50,6 +63,8 @@ export default async function PhotoPage({ params }: Props) {
           <ArrowLeft className="size-4" weight="light" />
           Back to Gallery
         </Link>
+
+        <ShareButtons url={`/photo/${photo.id}`} title={`${photo.title} by ${photo.artist}`} />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24">
           {/* Image — double-bezel */}
@@ -79,7 +94,7 @@ export default async function PhotoPage({ params }: Props) {
               </h1>
               {photographer && (
                 <Link
-                  href={`/about#${photo.artistSlug}`}
+                  href={`/photographers/${photo.artistSlug}`}
                   className="text-lg text-muted-foreground hover:text-gold transition-colors duration-300 font-sans"
                 >
                   by {photo.artist}
@@ -109,7 +124,7 @@ export default async function PhotoPage({ params }: Props) {
                 <Camera className="size-3.5" weight="light" /> Technical Details
               </p>
               <dl className="grid grid-cols-2 gap-y-3 gap-x-6">
-                {Object.entries(photo.exif).map(([key, value]) => (
+                {Object.entries(normalizeExif(photo.exif)).map(([key, value]) => (
                   <div key={key}>
                     <dt className="text-xs text-muted-foreground uppercase font-sans">{key}</dt>
                     <dd className="text-sm font-mono text-foreground/80">{value}</dd>

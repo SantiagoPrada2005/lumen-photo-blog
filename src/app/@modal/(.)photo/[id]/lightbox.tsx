@@ -3,16 +3,26 @@
 import { useEffect, useCallback, useState, useRef } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { X, Camera, Heart, Eye, Calendar } from "@phosphor-icons/react";
+import { X, Camera, Heart, Eye, Calendar, CaretLeft, CaretRight } from "@phosphor-icons/react";
+import { normalizeExif } from "@/lib/exif";
 import type { Photo } from "@/lib/data/types";
 
-export function Lightbox({ photo }: { photo: Photo }) {
+export function Lightbox({ photo, allPhotoIds }: { photo: Photo; allPhotoIds: string[] }) {
   const router = useRouter();
   const dialogRef = useRef<HTMLDivElement>(null);
+  const touchStartX = useRef(0);
   const [imgLoaded, setImgLoaded] = useState(false);
+
+  const currentIndex = allPhotoIds.indexOf(photo.id);
+  const prevId = currentIndex > 0 ? allPhotoIds[currentIndex - 1] : null;
+  const nextId = currentIndex < allPhotoIds.length - 1 ? allPhotoIds[currentIndex + 1] : null;
 
   const close = useCallback(() => {
     router.back();
+  }, [router]);
+
+  const navigateTo = useCallback((id: string) => {
+    router.push(`/photo/${id}`, { scroll: false });
   }, [router]);
 
   useEffect(() => {
@@ -41,7 +51,9 @@ export function Lightbox({ photo }: { photo: Photo }) {
     }
 
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") close();
+      if (e.key === "Escape") { close(); return; }
+      if (e.key === "ArrowLeft" && prevId) navigateTo(prevId);
+      if (e.key === "ArrowRight" && nextId) navigateTo(nextId);
       trapFocus(e);
     };
 
@@ -52,7 +64,22 @@ export function Lightbox({ photo }: { photo: Photo }) {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
     };
-  }, [close]);
+  }, [close, navigateTo, prevId, nextId]);
+
+  // Swipe support
+  function onTouchStart(e: React.TouchEvent) {
+    touchStartX.current = e.touches[0].clientX;
+  }
+
+  function onTouchEnd(e: React.TouchEvent) {
+    const diff = touchStartX.current - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 80) {
+      if (diff > 0 && nextId) navigateTo(nextId);
+      else if (diff < 0 && prevId) navigateTo(prevId);
+    }
+  }
+
+  const normalizedExif = normalizeExif(photo.exif);
 
   return (
     <div
@@ -62,6 +89,8 @@ export function Lightbox({ photo }: { photo: Photo }) {
       aria-label="Photo lightbox"
       className="fixed inset-0 z-50 flex items-center justify-center bg-background/90 backdrop-blur-2xl"
       onClick={close}
+      onTouchStart={onTouchStart}
+      onTouchEnd={onTouchEnd}
     >
       <button
         onClick={close}
@@ -70,6 +99,26 @@ export function Lightbox({ photo }: { photo: Photo }) {
       >
         <X className="size-5" weight="light" />
       </button>
+
+      {/* Prev/Next arrows */}
+      {prevId && (
+        <button
+          onClick={(e) => { e.stopPropagation(); navigateTo(prevId); }}
+          aria-label="Previous photo"
+          className="absolute left-4 top-1/2 -translate-y-1/2 size-12 flex items-center justify-center rounded-full bg-foreground/5 hover:bg-foreground/10 text-foreground transition-all duration-300 z-10"
+        >
+          <CaretLeft className="size-6" weight="light" />
+        </button>
+      )}
+      {nextId && (
+        <button
+          onClick={(e) => { e.stopPropagation(); navigateTo(nextId); }}
+          aria-label="Next photo"
+          className="absolute right-4 top-1/2 -translate-y-1/2 size-12 flex items-center justify-center rounded-full bg-foreground/5 hover:bg-foreground/10 text-foreground transition-all duration-300 z-10"
+        >
+          <CaretRight className="size-6" weight="light" />
+        </button>
+      )}
 
       <div
         className="flex flex-col lg:flex-row items-center gap-8 max-w-[90vw] max-h-[90vh] p-8"
@@ -115,7 +164,7 @@ export function Lightbox({ photo }: { photo: Photo }) {
               <Camera className="size-3.5" weight="light" /> EXIF
             </p>
             <dl className="grid grid-cols-2 gap-y-2 gap-x-4">
-              {Object.entries(photo.exif).map(([key, value]) => (
+              {Object.entries(normalizedExif).map(([key, value]) => (
                 <div key={key}>
                   <dt className="text-[10px] text-muted-foreground uppercase font-sans">{key}</dt>
                   <dd className="text-xs font-mono text-foreground/70">{value}</dd>

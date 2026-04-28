@@ -4,7 +4,7 @@ import { Featured } from "@/components/lumen/featured";
 
 export default function Home() {
   return (
-    <main className="overflow-x-hidden w-full max-w-full">
+    <main id="main-content" className="overflow-x-hidden w-full max-w-full">
       <Hero />
       <Gallery />
       <Featured />

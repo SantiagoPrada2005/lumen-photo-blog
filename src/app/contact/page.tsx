@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <main className="overflow-x-hidden w-full max-w-full">
+    <main id="main-content" className="overflow-x-hidden w-full max-w-full">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-16 pt-32 pb-32">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24">
           <div className="lg:col-span-5">

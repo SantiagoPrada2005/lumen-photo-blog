@@ -4,13 +4,12 @@ test.describe("Gallery", () => {
   test("bento grid cards render", async ({ page }) => {
     await page.goto("/");
 
-    // Scroll gallery into view to trigger ScrollReveal
     const gallery = page.locator("#gallery");
     await gallery.scrollIntoViewIfNeeded();
-    await page.waitForTimeout(1000); // Wait for simulated loading
 
-    // Cards should be visible after loading
+    // Cards load immediately from data layer
     const cards = gallery.locator("a[href^='/photo/']");
+    await expect(cards.first()).toBeVisible();
     const count = await cards.count();
     expect(count).toBeGreaterThan(0);
   });
@@ -20,23 +19,20 @@ test.describe("Gallery", () => {
 
     const gallery = page.locator("#gallery");
     await gallery.scrollIntoViewIfNeeded();
-    await page.waitForTimeout(1000);
 
     const firstCard = gallery.locator("a[href^='/photo/']").first();
+    await expect(firstCard).toBeVisible();
     await firstCard.click();
 
-    // Should be on a photo detail page
     await expect(page).toHaveURL(/\/photo\//);
   });
 
-  test("gallery shows empty state when no photos", async ({ page }) => {
-    // Intercept the simulated load to return empty
+  test("gallery loads without persistent skeleton", async ({ page }) => {
     await page.goto("/");
     const gallery = page.locator("#gallery");
     await gallery.scrollIntoViewIfNeeded();
 
-    // If loading completes and photos exist, skeleton should be gone
-    await page.waitForTimeout(1500);
+    // Gallery loads real data, skeleton should not persist
     const skeleton = gallery.locator(".animate-shimmer");
     await expect(skeleton).not.toBeVisible();
   });

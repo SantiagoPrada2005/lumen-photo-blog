@@ -80,7 +80,7 @@ export function Hero() {
         <ScrollReveal className="lg:col-span-5" delay={400}>
           <div ref={imageRef} className="relative p-2 rounded-[2.5rem] bg-secondary/50 ring-1 ring-border">
             <div className="relative overflow-hidden rounded-[calc(2.5rem-0.5rem)] aspect-[3/4] shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)]">
-              <Image src="https://picsum.photos/seed/lumen-hero-main/1200/800" alt="Featured editorial photograph" width={1200} height={800} priority className="w-full h-full object-cover transition-all duration-1000 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-105" />
+              <Image src="https://picsum.photos/seed/lumen-hero-main/1200/800" alt="Featured editorial photograph" width={1200} height={800} priority className="w-full h-full object-cover transition-all duration-1000 ease-[cubic-bezier(0.32,0.72,0,1)] md:group-hover:scale-105" />
               <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
             </div>
           </div>

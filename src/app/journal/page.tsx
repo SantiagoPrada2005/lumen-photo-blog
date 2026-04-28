@@ -13,7 +13,7 @@ export default async function JournalPage() {
   const entries = await getAllJournalEntries();
 
   return (
-    <main className="overflow-x-hidden w-full max-w-full">
+    <main id="main-content" className="overflow-x-hidden w-full max-w-full">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-16 pt-32 pb-32">
         <div className="mb-20">
           <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-muted/30 text-gold text-xs font-medium tracking-[0.2em] uppercase font-sans mb-6">

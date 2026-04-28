@@ -15,7 +15,7 @@ export default function AboutPage() {
   }, []);
 
   return (
-    <main className="overflow-x-hidden w-full max-w-full">
+    <main id="main-content" className="overflow-x-hidden w-full max-w-full">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-16 pt-32 pb-32">
         <ScrollReveal>
           <div className="mb-32">

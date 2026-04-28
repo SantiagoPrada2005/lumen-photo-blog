@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Heart, Eye } from "@phosphor-icons/react";
@@ -24,6 +24,27 @@ type GalleryPhoto = Photo & { span: string };
 export function Gallery() {
   const [photos, setPhotos] = useState<GalleryPhoto[]>([]);
   const [status, setStatus] = useState<"loading" | "empty" | "error" | "success">("loading");
+  const gridRef = useRef<HTMLDivElement>(null);
+
+  const handleGridKeyDown = useCallback((e: React.KeyboardEvent) => {
+    if (!["ArrowRight", "ArrowLeft", "ArrowDown", "ArrowUp"].includes(e.key)) return;
+    const grid = gridRef.current;
+    if (!grid) return;
+    const cards = grid.querySelectorAll<HTMLElement>("a[href^='/photo/']");
+    if (cards.length === 0) return;
+    const current = document.activeElement;
+    const currentIdx = Array.from(cards).indexOf(current as HTMLElement);
+
+    let nextIdx = currentIdx;
+    if (currentIdx === -1) nextIdx = 0;
+    else if (e.key === "ArrowRight" || e.key === "ArrowDown") nextIdx = Math.min(currentIdx + 1, cards.length - 1);
+    else if (e.key === "ArrowLeft" || e.key === "ArrowUp") nextIdx = Math.max(currentIdx - 1, 0);
+
+    if (nextIdx !== currentIdx) {
+      e.preventDefault();
+      cards[nextIdx].focus();
+    }
+  }, []);
 
   useEffect(() => {
     getAllPhotos()
@@ -80,10 +101,10 @@ export function Gallery() {
         )}
 
         {status === "success" && photos.length > 0 && (
-          <div className="grid grid-cols-1 md:grid-cols-12 auto-rows-[minmax(240px,auto)] gap-4 md:gap-6 grid-flow-dense">
+          <div ref={gridRef} onKeyDown={handleGridKeyDown} className="grid grid-cols-1 md:grid-cols-12 auto-rows-[minmax(240px,auto)] gap-4 md:gap-6 grid-flow-dense">
             {photos.map((photo) => (
               <ScrollReveal key={photo.id} className={photo.span} delay={0}>
-                <Link href={`/photo/${photo.id}`} className="block group">
+                <Link href={`/photo/${photo.id}`} className="block group focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 rounded-[1.5rem]" tabIndex={0}>
                   <div className="h-full p-1.5 rounded-[1.5rem] bg-secondary/30 ring-1 ring-border/50 group-hover:ring-gold-muted/50 transition-all duration-700 ease-[cubic-bezier(0.32,0.72,0,1)]">
                     <div className="relative overflow-hidden rounded-[calc(1.5rem-0.375rem)] h-full shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)]">
                       <Image
