@@ -27,22 +27,27 @@ export function ScrollReveal({
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            setTimeout(() => {
+            const timer = setTimeout(() => {
               el.classList.add("animate-fade-up");
             }, delay);
             observer.unobserve(el);
+            timers.add(timer);
           }
         });
       },
       { threshold, rootMargin }
     );
 
+    const timers = new Set<ReturnType<typeof setTimeout>>();
     observer.observe(el);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      timers.forEach(clearTimeout);
+    };
   }, [delay, threshold, rootMargin]);
 
   return (
-    <div ref={ref} className={`opacity-0 translate-y-8 blur-sm ${className}`} style={{ animationFillMode: "forwards" }}>
+    <div ref={ref} className={`opacity-0 translate-y-8 blur-sm ${className}`}>
       {children}
     </div>
   );
